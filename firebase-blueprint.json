@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastPingAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "A bus route with predefined stops",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "stops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "avgTravelTimeFromStart": { "type": "number", "description": "Minutes from the start of the route" }
+            }
+          }
+        }
+      }
+    },
+    "Ping": {
+      "title": "Ping",
+      "description": "A crowdsourced report of bus location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "routeId": { "type": "string" },
+        "stopId": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["on_bus", "passed_me"] }
+      },
+      "required": ["routeId", "stopId", "reporterId", "timestamp", "type"]
+    },
+    "Alert": {
+      "title": "Alert",
+      "description": "Route-specific notifications like cancellations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "routeId": { "type": "string" },
+        "message": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeId", "message", "reporterId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "routes/{routeId}": {
+      "schema": "Route",
+      "description": "Bus route definitions"
+    },
+    "pings/{pingId}": {
+      "schema": "Ping",
+      "description": "Real-time bus location pings"
+    },
+    "alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Route alerts and cancellations"
+    }
+  }
+}
