@@ -1,0 +1,6 @@
+{
+  "name": "Grama-Yatri",
+  "description": "A community-powered real-time bus tracking app for rural mobility. Crowdsource bus locations and get live ETAs for your village.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
